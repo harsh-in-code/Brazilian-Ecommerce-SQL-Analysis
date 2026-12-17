@@ -1,0 +1,38 @@
+
+-- =====================================================
+-- FILE: 07_customer_analysis.sql
+-- PURPOSE: Customer purchasing behaviour
+-- =====================================================
+
+-- 1. Total unique customers
+
+SELECT COUNT(DISTINCT CUSTOMER_ID) AS TOTAL_CUSTOMERS
+FROM ORDERS_ANALYTICS;
+
+-- 2. Top 10 customer states by orders
+
+SELECT
+    CUSTOMER_STATE,
+    COUNT(DISTINCT ORDER_ID) AS TOTAL_ORDERS
+FROM ORDERS_ANALYTICS
+GROUP BY CUSTOMER_STATE
+ORDER BY TOTAL_ORDERS DESC
+FETCH FIRST 10 ROWS ONLY;
+
+-- 3. Top 10 customer cities
+
+SELECT
+    CUSTOMER_CITY,
+    COUNT(DISTINCT CUSTOMER_ID) AS TOTAL_CUSTOMERS
+FROM ORDERS_ANALYTICS
+GROUP BY CUSTOMER_CITY
+ORDER BY TOTAL_CUSTOMERS DESC
+FETCH FIRST 10 ROWS ONLY;
+
+-- 4. Average orders per customer
+
+SELECT
+    ROUND(
+        COUNT(ORDER_ID) / COUNT(DISTINCT CUSTOMER_ID), 2
+    ) AS AVG_ORDERS_PER_CUSTOMER
+FROM ORDERS_ANALYTICS;

@@ -1,0 +1,43 @@
+
+-- =====================================================
+-- FILE: 06_sales_analysis.sql
+-- PURPOSE: Sales and order performance analysis
+-- =====================================================
+
+-- 1. Total number of orders
+
+SELECT COUNT(DISTINCT ORDER_ID) AS TOTAL_ORDERS
+FROM ORDERS_ANALYTICS;
+
+-- 2. Total sales revenue
+
+SELECT ROUND(SUM(PRICE), 2) AS TOTAL_REVENUE
+FROM ORDER_ITEMS_ANALYTICS;
+
+-- 3. Average order value
+
+SELECT
+    ROUND(SUM(PRICE) / COUNT(DISTINCT ORDER_ID), 2)
+    AS AVERAGE_ORDER_VALUE
+FROM ORDER_ITEMS_ANALYTICS;
+
+-- 4. Monthly sales performance
+
+SELECT
+    TO_CHAR(O.ORDER_PURCHASE_TIMESTAMP, 'YYYY-MM')
+    AS SALES_MONTH,
+    ROUND(SUM(I.PRICE), 2) AS MONTHLY_REVENUE
+FROM ORDERS_ANALYTICS O
+JOIN ORDER_ITEMS_ANALYTICS I
+    ON O.ORDER_ID = I.ORDER_ID
+GROUP BY TO_CHAR(O.ORDER_PURCHASE_TIMESTAMP, 'YYYY-MM')
+ORDER BY SALES_MONTH;
+
+-- 5. Order status distribution
+
+SELECT
+    ORDER_STATUS,
+    COUNT(*) AS TOTAL_ORDERS
+FROM ORDERS_ANALYTICS
+GROUP BY ORDER_STATUS
+ORDER BY TOTAL_ORDERS DESC;

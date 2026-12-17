@@ -1,0 +1,43 @@
+
+-- =====================================================
+-- FILE: 08_product_seller_analysis.sql
+-- PURPOSE: Product category and seller performance
+-- =====================================================
+
+-- 1. Top 10 product categories by revenue
+
+SELECT
+    PRODUCT_CATEGORY_NAME,
+    ROUND(SUM(PRICE), 2) AS TOTAL_REVENUE
+FROM ORDER_ITEMS_ANALYTICS
+GROUP BY PRODUCT_CATEGORY_NAME
+ORDER BY TOTAL_REVENUE DESC
+FETCH FIRST 10 ROWS ONLY;
+
+-- 2. Top 10 sellers by revenue
+
+SELECT
+    SELLER_ID,
+    ROUND(SUM(PRICE), 2) AS TOTAL_REVENUE
+FROM ORDER_ITEMS_ANALYTICS
+GROUP BY SELLER_ID
+ORDER BY TOTAL_REVENUE DESC
+FETCH FIRST 10 ROWS ONLY;
+
+-- 3. Average product price by category
+
+SELECT
+    PRODUCT_CATEGORY_NAME,
+    ROUND(AVG(PRICE), 2) AS AVG_PRODUCT_PRICE
+FROM ORDER_ITEMS_ANALYTICS
+GROUP BY PRODUCT_CATEGORY_NAME
+ORDER BY AVG_PRODUCT_PRICE DESC;
+
+-- 4. Total products sold by category
+
+SELECT
+    PRODUCT_CATEGORY_NAME,
+    COUNT(*) AS TOTAL_ITEMS_SOLD
+FROM ORDER_ITEMS_ANALYTICS
+GROUP BY PRODUCT_CATEGORY_NAME
+ORDER BY TOTAL_ITEMS_SOLD DESC;

@@ -1,0 +1,23 @@
+
+# Dataset files
+*.csv
+*.xlsx
+*.zip
+
+# Temporary files
+*.log
+*.tmp
+
+# Python files
+__pycache__/
+*.pyc
+.venv/
+
+# Database exports and credentials
+*.dmp
+*.db
+.env
+
+# Operating system
+.DS_Store
+Thumbs.db
